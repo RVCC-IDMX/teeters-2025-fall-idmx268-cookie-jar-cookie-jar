@@ -1,0 +1,63 @@
+/* ============================================
+   The Cookie Jar  Layout & Container Queries
+   ============================================
+
+   This file is your workspace for:
+
+   - Page-level grid layout (.cookie-grid)
+   - Container queries for responsive cards
+   - Grid-template-areas for card layouts
+   - :has() selector for content-aware styling
+
+   ============================================
+   IMPORTANT CONCEPTS
+   ============================================
+
+   1. CONTAINER QUERIES
+
+      Apply container-type to .card-container (the wrapper).
+      Container queries style elements INSIDE the container.
+      The container itself cannot be styled based on its own width.
+
+      Example:
+      .card-container {
+        container-type: inline-size;
+        container-name: card;
+      }
+
+      @container card (min-width: 600px) {
+        .cookie-card {
+          // These styles apply when the WRAPPER is 600px+ wide
+        }
+      }
+
+   2. GRID-TEMPLATE-AREAS
+
+      Only direct children of a grid container can have grid-area.
+      The HTML structure provides three direct children:
+
+      - .cookie-card__header
+      - .cookie-card__media
+      - .cookie-card__body
+
+      Example:
+      .cookie-card {
+        display: grid;
+        grid-template-areas:
+          "header header"
+          "media  body";
+      }
+
+      .cookie-card__header { grid-area: header; }
+      .cookie-card__media { grid-area: media; }
+      .cookie-card__body { grid-area: body; }
+
+   3. CSS CUSTOM PROPERTIES IN QUERIES
+
+      var() does NOT work in @container conditions.
+      Use literal values instead.
+
+       @container card (min-width: var(--breakpoint)) { ... }
+       @container card (min-width: 600px) { ... }
+
+   ============================================ */
